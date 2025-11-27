@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+
+        .navbar {
+            background: #007bff;
+            color: #fff;
+            padding: 15px 20px;
+            font-size: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        .info-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e9ecef;
+            border-radius: 8px;
+        }
+
+        .logout-btn {
+            background: red;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .logout-btn:hover {
+            background: darkred;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    Dashboard
+</div>
+
+<div class="container">
+    <h2>Welcome to Your Dashboard</h2>
+
+    <div class="info-box">
+        <p><strong>User Name:</strong> <span id="userName">Loading...</span></p>
+        <p><strong>Mobile Number:</strong> <span id="userMobile">Loading...</span></p>
+    </div>
+
+    <button class="logout-btn" id="logoutBtn">Logout</button>
+</div>
+<!-- 
+<script>
+    // Load user data from localStorage after login (optional)
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if (user) {
+        document.getElementById("userName").innerText = user.first_name + " " + user.last_name;
+        document.getElementById("userMobile").innerText = user.mobile_number;
+    } else {
+        // If no user found, redirect to login
+        window.location.href = "login.html";
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", function() {
+        localStorage.removeItem("user");
+        window.location.href = "login.html";
+    });
+</script> -->
+
+</body>
+</html>

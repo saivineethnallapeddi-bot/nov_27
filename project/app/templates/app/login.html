@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .form-container {
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            width: 330px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 { margin-bottom: 20px; text-align: center; }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #28a745;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #1e7e34;
+        }
+        p {
+            text-align: center;
+            margin-top: 15px;
+        }
+        a { color: #007bff; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Login</h2>
+
+    <input type="text" id="mobile_number" placeholder="Mobile Number" required>
+    <input type="password" id="password" placeholder="Password" required>
+
+    <button id="loginBtn">Login</button>
+
+   <p>Don't have an account? <a href="/project/register-page/">Register</a></p>
+
+</div>
+<script>
+document.getElementById('loginBtn').addEventListener('click', function() {
+
+    const mobileNumber = document.getElementById('mobile_number').value;
+    const password = document.getElementById('password').value;
+
+    fetch("/project/login/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            mobile_number: mobileNumber,
+            password: password
+        })
+    })
+    .then(async response => {
+        const data = await response.json();
+
+        if (response.ok && data.message === "Login successful") {
+
+            // redirect (no domain)
+          window.location.href = "/project/dashboard-page/";
+            return;
+        }
+
+        alert("Login failed: " + (data.error || data.message));
+    })
+    .catch(error => {
+        console.error("Error:", error);
+    });
+
+});
+</script>
+
+
+</body>
+</html>
